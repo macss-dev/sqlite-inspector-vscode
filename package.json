@@ -1,0 +1,104 @@
+{
+  "name": "sqlite-inspector",
+  "displayName": "SQLite Inspector",
+  "description": "Browse and query on-device SQLite.",
+  "version": "0.0.1",
+  "publisher": "ccisnedev",
+  "license": "MIT",
+  "engines": { "vscode": "^1.95.0" },
+  "categories": ["Testing", "Debuggers", "Other"],
+  "keywords": ["sqlite", "android", "adb", "flutter", "database", "inspector"],
+  "icon": "media/icons/sqlite-inspector.png",
+  "repository": { "type": "git", "url": "https://github.com/macss-dev/sqlite-inspector-vscode" },
+  "bugs": { "url": "https://github.com/macss-dev/sqlite-inspector-vscode/issues" },
+  "homepage": "https://github.com/macss-dev/sqlite-inspector-vscode/latest",
+  "activationEvents": [
+    "onCommand:sqliteInspector.connect",
+    "onCommand:sqliteInspector.disconnect",
+    "onCommand:sqliteInspector.refresh",
+    "onCommand:sqliteInspector.openSqlConsole",
+    "onCommand:sqliteInspector.runSelection",
+    "onCommand:sqliteInspector.toggleDDL",
+    "onCommand:sqliteInspector.refreshTree",
+    "onCommand:sqliteInspector.refreshDb",
+    "onCommand:sqliteInspector.selectAll",
+    "onCommand:sqliteInspector.countRows",
+    "onCommand:sqliteInspector.openSchema",
+    "onCommand:sqliteInspector.exportCsv",
+    "onCommand:sqliteInspector.copyCsv",
+    "onCommand:sqliteInspector.reconnect",
+    "onView:sqliteInspectorView",
+    "onLanguage:sql"
+  ],
+  "contributes": {
+    "views": {
+      "explorer": [
+        { "id": "sqliteInspectorView", "name": "SQLite Inspector", "icon": "media/icons/sqlite-inspector.svg" }
+      ]
+    },
+    "menus": {
+      "view/item/context": [
+        { "view": "sqliteInspectorView", "when": "viewItem == db", "command": "sqliteInspector.refreshDb", "group": "inline" },
+        { "view": "sqliteInspectorView", "when": "viewItem == table", "command": "sqliteInspector.selectAll", "group": "navigation" },
+        { "view": "sqliteInspectorView", "when": "viewItem == table", "command": "sqliteInspector.countRows", "group": "navigation" },
+        { "view": "sqliteInspectorView", "when": "viewItem == table", "command": "sqliteInspector.openSchema", "group": "navigation" }
+      ]
+    },
+    "commands": [
+      { "command": "sqliteInspector.connect", "title": "SQLite Inspector: Connect (ADB)" },
+      { "command": "sqliteInspector.disconnect", "title": "SQLite Inspector: Disconnect" },
+      { "command": "sqliteInspector.refresh", "title": "SQLite Inspector: Refresh" },
+      { "command": "sqliteInspector.openSqlConsole", "title": "SQLite Inspector: Open SQL Console" },
+      { "command": "sqliteInspector.runSelection", "title": "SQLite Inspector: Run Selection" },
+      { "command": "sqliteInspector.toggleDDL", "title": "SQLite Inspector: Toggle DDL (schema changes)" },
+      { "command": "sqliteInspector.refreshTree", "title": "SQLite Inspector: Refresh Tree" },
+      { "command": "sqliteInspector.refreshDb", "title": "SQLite Inspector: Refresh Database" },
+      { "command": "sqliteInspector.selectAll", "title": "SQLite Inspector: SELECT *" },
+      { "command": "sqliteInspector.countRows", "title": "SQLite Inspector: COUNT(*)" },
+      { "command": "sqliteInspector.openSchema", "title": "SQLite Inspector: Show Schema" },
+      { "command": "sqliteInspector.exportCsv", "title": "SQLite Inspector: Export CSV" },
+      { "command": "sqliteInspector.copyCsv", "title": "SQLite Inspector: Copy CSV to Clipboard" },
+      { "command": "sqliteInspector.reconnect", "title": "SQLite Inspector: Reconnect (ADB)" }
+    ],
+    "keybindings": [
+      { "command": "sqliteInspector.runSelection", "key": "ctrl+enter", "when": "editorTextFocus && editorLangId == sql" }
+    ],
+    "configuration": {
+      "title": "SQLite Inspector",
+      "properties": {
+        "sqliteInspector.port": {
+          "type": "number",
+          "default": 7111,
+          "description": "Device loopback port forwarded via ADB."
+        },
+        "sqliteInspector.token": {
+          "type": "string",
+          "default": "",
+          "markdownDescription": "Optional `x-debug-token` header."
+        },
+        "sqliteInspector.pageSize": {
+          "type": "number",
+          "default": 200,
+          "description": "Default LIMIT for SELECT * shortcuts."
+        },
+        "sqliteInspector.autoRefresh": {
+          "type": "boolean",
+          "default": false,
+          "description": "Auto-refresh results when `PRAGMA data_version` changes (poll)."
+        }
+      }
+    }
+  },
+
+  "main": "./src/extension.js",
+  "files": [
+    "src",
+    "media",
+    "README.md",
+    "CHANGELOG.md",
+    "LICENSE",
+    "package.json"
+  ],
+  "devDependencies": {},
+  "dependencies": {}
+}

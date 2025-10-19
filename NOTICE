@@ -1,0 +1,9 @@
+This product includes software developed by Alex Covizzi
+(https://github.com/AlexCovizzi/vscode-sqlite)
+licensed under the Apache License, Version 2.0.
+
+Portions of the code base (TreeView structure, results webview,
+and CSV export algorithm) were adapted for use in this project.
+
+All other code, features, and modifications are
+© 2025 Cristian Cisneros, licensed under the MIT License.
