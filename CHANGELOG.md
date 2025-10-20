@@ -5,6 +5,10 @@ All notable changes to this project will be documented in this file.
 The format loosely follows [Keep a Changelog](https://keepachangelog.com/)
 and the project adheres to [Semantic Versioning](https://semver.org/).
 
+## [0.0.2] - 2025-10-19
+### Changed
+- fix link to github repository
+
 ## [0.0.1] - 2025-10-19
 ### Added
 - **Initial public release** of the VS Code extension **SQLite Inspector**.

@@ -2,7 +2,7 @@
   "name": "sqlite-inspector",
   "displayName": "SQLite Inspector",
   "description": "Browse and query on-device SQLite.",
-  "version": "0.0.1",
+  "version": "0.0.2",
   "publisher": "ccisnedev",
   "license": "MIT",
   "engines": { "vscode": "^1.95.0" },
